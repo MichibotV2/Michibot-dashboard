@@ -96,6 +96,19 @@ public/               images, favicon
 
 > Deployment (Docker Hub + Raspberry Pi via `.github/workflows/deploy.yml`) is out of scope for local work. The workflow passes `BOT_API_URL` and `BOT_API_SECRET`, which must exist as GitHub secrets before the next deploy.
 
+## Issue automation with Claude
+
+Claude helps with issues through GitHub Actions (`.github/workflows/claude*.yml`); its rules are in [CLAUDE.md](CLAUDE.md).
+
+| You do | Claude does |
+| --- | --- |
+| Open an issue | Comments: doable?, plan, size, priority. Adds `triage:*`, `priority:*`, `size:*` labels. Issues from people without write access are picked up by the Monday sweep. |
+| Add the label **`claude:implement`** | Implements it on a branch from `dev`, runs `npm run check` + `npm run build`, opens a PR into `dev`, and links it on the issue |
+| Comment **`@claude …`** on an issue or PR | Answers, or pushes the requested changes to the PR branch |
+| Review and merge the PR | Never merges anything itself |
+
+Only people with write access can trigger Claude. Read an issue before labeling it `claude:implement`: the label is your approval.
+
 ## Gotchas
 
 - **Empty server list?** It only shows servers where **both you and the bot** are members. Invite the bot (the landing page's button, or your own test bot via `NEXT_PUBLIC_BOT_CLIENT_ID`).
