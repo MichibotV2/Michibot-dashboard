@@ -1,4 +1,4 @@
-import { Channel, Guild } from '@components/Main';
+import type { Channel, Guild } from '@/types/api';
 
 interface GuildSelectorProps {
   guilds: Guild[];

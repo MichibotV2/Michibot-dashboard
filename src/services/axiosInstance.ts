@@ -1,15 +1,19 @@
 import axios from 'axios';
 
+/**
+ * HTTP client for the browser. It only talks to this dashboard's own API routes
+ * (src/pages/api/bot/*), which call the bot server-side with the shared secret.
+ */
 const axiosInstance = axios.create({
-  baseURL: process.env.API_URL || 'https://api.alvaro-dev.xyz', // Usa una variable de entorno
-  timeout: 10000, // Tiempo máximo de espera para las solicitudes
+  baseURL: '/api/bot',
+  timeout: 15000,
 });
 
-// Interceptores (opcional) para manejar errores globalmente
+// Log errors globally
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
-    console.error('Axios error:', error.response || error.message);
+    console.error('API error:', error.response?.data || error.message);
     return Promise.reject(error);
   },
 );

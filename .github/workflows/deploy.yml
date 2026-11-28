@@ -56,7 +56,8 @@ jobs:
               -e DISCORD_CLIENT_SECRET=${{ secrets.DISCORD_CLIENT_SECRET }} \
               -e NEXTAUTH_SECRET=${{ secrets.NEXTAUTH_SECRET }} \
               -e NEXTAUTH_URL=${{ secrets.NEXTAUTH_URL }} \
-              -e API_URL=${{ secrets.API_URL }} \
+              -e BOT_API_URL=${{ secrets.BOT_API_URL }} \
+              -e BOT_API_SECRET=${{ secrets.BOT_API_SECRET }} \
               ${{ secrets.DOCKER_NAME }}/michibot-dashboard:latest
 
             echo "Deployment complete!"

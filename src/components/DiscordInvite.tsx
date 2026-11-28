@@ -2,8 +2,10 @@ import React from 'react';
 import Image from 'next/image';
 
 const DiscordInvite = () => {
-  const inviteLink =
-    'https://discord.com/oauth2/authorize?client_id=1303130781580918954&permissions=8&integration_type=0&scope=bot';
+  // Set NEXT_PUBLIC_BOT_CLIENT_ID to invite your own bot while developing
+  const botClientId =
+    process.env.NEXT_PUBLIC_BOT_CLIENT_ID || '1303130781580918954';
+  const inviteLink = `https://discord.com/oauth2/authorize?client_id=${botClientId}&permissions=8&integration_type=0&scope=bot`;
 
   return (
     <div className="bg-discord-dark-light text-foreground max-w-md mx-auto my-10 p-6 rounded-lg shadow-lg">

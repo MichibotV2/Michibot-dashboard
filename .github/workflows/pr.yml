@@ -14,26 +14,22 @@ jobs:
     steps:
       # Paso 1: Checkout del repositorio
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       # Paso 2: Configurar Node.js
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: '18'
+          node-version-file: '.nvmrc'
 
       # Paso 3: Instalar dependencias
       - name: Install dependencies
         run: npm install
 
-      # Paso 4: Ejecutar linting
-      - name: Run linting
-        run: npm run lint
+      # Paso 4: Lint, typecheck y pruebas
+      - name: Lint, typecheck and test
+        run: npm run check
 
-      # Paso 5: Ejecutar pruebas
-      - name: Run tests
-        run: npm run test
-
-      # Paso 6: Verificar la construcción
+      # Paso 5: Verificar la construcción
       - name: Build project
         run: npm run build

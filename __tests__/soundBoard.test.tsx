@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, fireEvent } from '@testing-library/react';
-import SoundBoard from '../src/components/Soundboard';
+import SoundBoard from '../src/components/SoundBoard';
 
 describe('SoundBoard', () => {
   const audios = ['audio1.mp3', 'audio2.mp3'];

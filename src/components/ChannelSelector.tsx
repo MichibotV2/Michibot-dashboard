@@ -1,4 +1,4 @@
-import { Channel } from '@components/Main';
+import type { Channel } from '@/types/api';
 
 interface ChannelSelectorProps {
   channels: Channel[];

@@ -1,29 +1,20 @@
 import axiosInstance from '@services/axiosInstance';
+import type { Guild } from '@/types/api';
 
-export const getGuildsByUser = async (userId: string) => {
-  const response = await axiosInstance.get(`/guilds/${userId}`);
+/** Servers the signed-in user shares with the bot, with their voice channels. */
+export const getGuilds = async (): Promise<Guild[]> => {
+  const response = await axiosInstance.get<Guild[]>('/guilds');
   return response.data;
 };
 
-export const getVoiceChannels = async (guildId: string) => {
-  const response = await axiosInstance.get(`/channels/${guildId}`);
+/** File names of the sounds the bot can play, e.g. "meow.mp3". */
+export const getAvailableAudios = async (): Promise<string[]> => {
+  const response = await axiosInstance.get<string[]>('/audios');
   return response.data;
 };
 
-export const getAvailableAudios = async () => {
-  const response = await axiosInstance.get(`/audios`);
-  return response.data;
-};
-
-export const playSound = async (
-  guildId: string,
-  channelId: string,
-  sound: string,
-) => {
-  const response = await axiosInstance.post(`/play`, {
-    guildId,
-    channelId,
-    sound,
-  });
+/** Makes the bot join the channel, play the sound and leave. */
+export const playSound = async (channelId: string, sound: string) => {
+  const response = await axiosInstance.post('/play', { channelId, sound });
   return response.data;
 };
