@@ -1,16 +1,7 @@
 import GuildSelector from '@components/GuildSelector';
 import ChannelSelector from '@components/ChannelSelector';
-import SoundBoard from '@components/Soundboard';
-export interface Guild {
-  guildId: string;
-  guildName: string;
-  voiceChannels: Channel[];
-}
-
-export interface Channel {
-  id: string;
-  name: string;
-}
+import SoundBoard from '@components/SoundBoard';
+import type { Channel, Guild } from '@/types/api';
 
 interface MainProps {
   guilds: Guild[];
