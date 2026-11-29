@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { isAxiosError } from 'axios';
 import { toast } from 'react-toastify';
 import { getAvailableAudios, getGuilds, playSound } from '@services/apiService';
+import { useSoundPreferences } from '@/hooks/useSoundPreferences';
 import type { Channel, Guild } from '@/types/api';
 
 /** Milliseconds the sound buttons stay disabled after a click */
@@ -23,6 +24,11 @@ export const useSoundboard = (userId: string | undefined) => {
   const [selectedChannel, setSelectedChannel] = useState('');
   const [audios, setAudios] = useState<string[]>([]);
   const [isCoolingDown, setIsCoolingDown] = useState(false);
+  const [query, setQuery] = useState('');
+  const { favorites, recent, toggleFavorite, addRecent } = useSoundPreferences(
+    userId,
+    audios,
+  );
 
   useEffect(() => {
     if (!userId) return;
@@ -42,6 +48,8 @@ export const useSoundboard = (userId: string | undefined) => {
     setIsCoolingDown(true);
     try {
       await playSound(selectedChannel, audio);
+      // Only successful plays count as "recent"
+      addRecent(audio);
       toast.success('Sound is playing!', { position: 'bottom-left' });
     } catch (e) {
       toast.error(`Failed to play sound: ${errorMessage(e)}`, {
@@ -61,6 +69,11 @@ export const useSoundboard = (userId: string | undefined) => {
     selectedChannel,
     setSelectedChannel,
     audios,
+    query,
+    setQuery,
+    favorites,
+    recent,
+    toggleFavorite,
     isButtonDisabled,
     handlePlaySound,
   };
