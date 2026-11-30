@@ -31,6 +31,7 @@ const apiError = (status: number, error: string) =>
 
 describe('useSoundboard', () => {
   beforeEach(() => {
+    window.localStorage.clear();
     mockedApi.getGuilds.mockResolvedValue(guilds);
     mockedApi.getAvailableAudios.mockResolvedValue(['meow.mp3']);
     mockedApi.playSound.mockResolvedValue({});
@@ -81,5 +82,24 @@ describe('useSoundboard', () => {
       "Failed to play sound: You can't join that voice channel",
       expect.anything(),
     );
+  });
+
+  it('records a recent sound only after it played successfully', async () => {
+    const { result } = renderHook(() => useSoundboard('user-1'));
+    await waitFor(() => expect(result.current.audios).toEqual(['meow.mp3']));
+    act(() => {
+      result.current.setSelectedGuild('g1');
+      result.current.setSelectedChannel('c1');
+    });
+
+    mockedApi.playSound.mockRejectedValueOnce(apiError(500, 'boom'));
+    await act(async () => result.current.handlePlaySound('meow.mp3'));
+    expect(result.current.recent).toEqual([]);
+
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 1100)); // wait out the cooldown
+    });
+    await act(async () => result.current.handlePlaySound('meow.mp3'));
+    expect(result.current.recent).toEqual(['meow.mp3']);
   });
 });

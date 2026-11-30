@@ -37,6 +37,11 @@ describe('Main', () => {
         handlePlaySound={() => {}}
         isButtonDisabled={false}
         audios={mockAudios}
+        query=""
+        setQuery={() => {}}
+        favorites={[]}
+        recent={[]}
+        toggleFavorite={() => {}}
       />,
     );
     expect(getByText('Select a server')).toBeInTheDocument();
@@ -59,6 +64,11 @@ describe('Main', () => {
         handlePlaySound={() => {}}
         isButtonDisabled={false}
         audios={mockAudios}
+        query=""
+        setQuery={() => {}}
+        favorites={[]}
+        recent={[]}
+        toggleFavorite={() => {}}
       />,
     );
 
@@ -85,6 +95,11 @@ describe('Main', () => {
         handlePlaySound={handlePlaySound}
         isButtonDisabled={false}
         audios={mockAudios}
+        query=""
+        setQuery={() => {}}
+        favorites={[]}
+        recent={[]}
+        toggleFavorite={() => {}}
       />,
     );
 
@@ -108,6 +123,11 @@ describe('MainSnapshot', () => {
         handlePlaySound={() => {}}
         isButtonDisabled={false}
         audios={mockAudios}
+        query=""
+        setQuery={() => {}}
+        favorites={[]}
+        recent={[]}
+        toggleFavorite={() => {}}
       />,
     );
     expect(container).toMatchSnapshot();

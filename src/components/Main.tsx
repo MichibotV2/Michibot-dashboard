@@ -14,6 +14,11 @@ interface MainProps {
   handlePlaySound: (audio: string) => void;
   isButtonDisabled: boolean;
   audios: string[];
+  query: string;
+  setQuery: (query: string) => void;
+  favorites: string[];
+  recent: string[];
+  toggleFavorite: (audio: string) => void;
 }
 const Main = ({
   guilds,
@@ -26,6 +31,11 @@ const Main = ({
   handlePlaySound,
   isButtonDisabled,
   audios,
+  query,
+  setQuery,
+  favorites,
+  recent,
+  toggleFavorite,
 }: MainProps) => {
   return (
     <div className="mt-6">
@@ -46,6 +56,11 @@ const Main = ({
         audios={audios}
         handlePlaySound={handlePlaySound}
         isButtonDisabled={isButtonDisabled}
+        query={query}
+        onQueryChange={setQuery}
+        favorites={favorites}
+        recent={recent}
+        onToggleFavorite={toggleFavorite}
       />
     </div>
   );
